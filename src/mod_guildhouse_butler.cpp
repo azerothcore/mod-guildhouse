@@ -57,6 +57,13 @@ public:
             return false;
         }
 
+        // Spawns are saved on the player's map at Guild House coordinates.
+        if (player->GetAreaId() != 876)
+        {
+            ChatHandler(player->GetSession()).SendSysMessage(GetGuildHouseLocaleText(GUILDHOUSE_TEXT_CMD_NEED_IN_GUILDHOUSE, player));
+            return false;
+        }
+
         ClearGossipMenuFor(player);
         AddGossipItemFor(player, GOSSIP_ICON_TALK, GetGuildHouseLocaleText(GUILDHOUSE_TEXT_GOSSIP_SPAWN_INNKEEPER, player), GOSSIP_SENDER_MAIN, GetCreatureEntry(2), GetGuildHouseLocaleText(GUILDHOUSE_TEXT_CONFIRM_SPAWN_INNKEEPER, player), GuildHouseInnKeeper, false);
         AddGossipItemFor(player, GOSSIP_ICON_TALK, GetGuildHouseLocaleText(GUILDHOUSE_TEXT_GOSSIP_SPAWN_MAILBOX, player), GOSSIP_SENDER_MAIN, 184137, GetGuildHouseLocaleText(GUILDHOUSE_TEXT_CONFIRM_SPAWN_MAILBOX, player), GuildHouseMailBox, false);
