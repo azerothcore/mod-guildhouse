@@ -10,6 +10,7 @@
 #include "Define.h"
 #include "GossipDef.h"
 #include "DataMap.h"
+#include "ObjectMgr.h"
 #include "GameObject.h"
 #include "Transport.h"
 #include "CreatureAI.h"
