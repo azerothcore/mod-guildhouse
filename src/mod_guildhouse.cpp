@@ -1,6 +1,7 @@
 #include "ObjectMgr.h"
 #include "ScriptMgr.h"
 #include "Player.h"
+#include "PlayerMovementMgr.h"
 #include "Configuration/Config.h"
 #include "Creature.h"
 #include "Guild.h"
@@ -558,7 +559,7 @@ public:
             guildData->posZ = fields[4].Get<float>();
             guildData->ori = fields[5].Get<float>();
 
-            player->TeleportTo(map, guildData->posX, guildData->posY, guildData->posZ, guildData->ori);
+            player->GetMovementMgr().TeleportTo(map, guildData->posX, guildData->posY, guildData->posZ, guildData->ori);
 
         } while (result->NextRow());
     }
@@ -660,9 +661,9 @@ public:
     void teleportToDefault(Player* player)
     {
         if (player->GetTeamId() == TEAM_ALLIANCE)
-            player->TeleportTo(0, -8833.379883f, 628.627991f, 94.006599f, 1.0f);
+            player->GetMovementMgr().TeleportTo(0, -8833.379883f, 628.627991f, 94.006599f, 1.0f);
         else
-            player->TeleportTo(1, 1486.048340f, -4415.140625f, 24.187496f, 0.13f);
+            player->GetMovementMgr().TeleportTo(1, 1486.048340f, -4415.140625f, 24.187496f, 0.13f);
     }
 };
 
@@ -788,7 +789,7 @@ public:
             guildData->posZ = fields[6].Get<float>();
             guildData->ori = fields[7].Get<float>();
 
-            player->TeleportTo(map, guildData->posX, guildData->posY, guildData->posZ, guildData->ori);
+            player->GetMovementMgr().TeleportTo(map, guildData->posX, guildData->posY, guildData->posZ, guildData->ori);
 
         } while (result->NextRow());
 
