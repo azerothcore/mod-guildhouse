@@ -6,6 +6,7 @@
 #include "ScriptedGossip.h"
 #include "Configuration/Config.h"
 #include "Creature.h"
+#include "DatabaseEnv.h"
 #include "Guild.h"
 #include "GuildMgr.h"
 #include "Define.h"
